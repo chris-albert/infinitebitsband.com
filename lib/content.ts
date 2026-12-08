@@ -95,3 +95,21 @@ export const PALETTES: Record<string, string[]> = {
   amber:    ['#3a1a00', '#6a2f00', '#a85100', '#d97706', '#f59e0b', '#fcd34d', '#fff1c2'],
   mono:     ['#222', '#444', '#666', '#888', '#aaa', '#ccc', '#fff'],
 };
+
+export const PRESS = {
+  shortBio:
+    'Somewhere in-between space and time, two friends create a sound as one. Based in San Francisco, Infinite Bits, composed of Nick Magarian and Chris Albert, try to blend the many sounds of synthesizers and guitar in a live setting to make their own unique sound.',
+  longBio: [
+    'Somewhere in between space and time, two friends create a sound as one. Based in San Francisco, Infinite Bits is Nick Magarian and Chris Albert, a duo who blend the many sounds of synthesizers and guitar into something that belongs fully to neither.',
+    'Nick and Chris have played in bands together for more than twelve years, a partnership that became the foundation of the project. Infinite Bits began in 2022 as a way to strip the idea down to two people and a wall of sound. The band released its first EP in 2023 and followed it in 2025 with the LP Phases, an 11-track, 39-minute album.',
+    'That partnership shows on stage, where every part is played in the room. Every Infinite Bits set is 100% live, and the duo has become a regular on the Bay Area circuit, with 16 shows at venues and festivals including Bottom of the Hill, Hotel Utah, Boom Boom Room, The Dubliner, and North Beach Fest, most recently Kilowatt in San Francisco in October 2026.',
+  ],
+  photos: [
+    { file: 'infinite-bits-studio-1', alt: 'Infinite Bits in the studio', w: 5712, h: 4284 },
+    { file: 'infinite-bits-studio-2', alt: 'Infinite Bits in the studio, wide', w: 4032, h: 3024 },
+    { file: 'infinite-bits-live-1',   alt: 'Infinite Bits live on stage', w: 5712, h: 4284 },
+    { file: 'infinite-bits-live-2',   alt: 'Chris Albert live on guitar', w: 3024, h: 4032 },
+  ],
+  // Add YouTube video IDs here (the part after v= in the URL) and they will show up on /press.
+  videos: [] as { id: string; title: string }[],
+} as const;
