@@ -190,7 +190,7 @@ export default function PressPage() {
         </div>
 
         <div className="p-panel">
-          <div className="p-bar"><div><span className="id">{"EPK·04"}</span> {"·"} STAGE PLOT + TECH</div><div>2 PERFORMERS {"·"} SELF-MIXED {"·"} IEMS {"·"} 2 INPUTS</div></div>
+          <div className="p-bar"><div><span className="id">{"EPK·04"}</span> {"·"} STAGE PLOT + TECH</div><div>2 PERFORMERS {"·"} 100% LIVE {"·"} SELF-MIXED {"·"} 2 INPUTS</div></div>
           <div className="p-body">
             <div className="p-stage">
               <div className="p-photo">
@@ -201,6 +201,8 @@ export default function PressPage() {
                 <div className="cap"><span>STAGE PLOT</span><a href={PRESS.stage.plotPdf} download>PDF {"↓"}</a></div>
               </div>
               <div>
+                <div className="lbl">LIVE, NOT PLAYBACK</div>
+                <p>{PRESS.stage.live}</p>
                 <div className="lbl">WE BRING</div>
                 <ul>{PRESS.stage.gear.map(g => <li key={g}>{g}</li>)}</ul>
                 <div className="lbl">TO THE HOUSE</div>
