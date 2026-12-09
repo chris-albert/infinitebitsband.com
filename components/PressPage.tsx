@@ -178,7 +178,7 @@ export default function PressPage() {
         </div>
 
         <div className="p-panel">
-          <div className="p-bar"><div><span className="id">{"EPK·04"}</span> {"·"} STAGE PLOT + TECH</div><div>2 PERFORMERS {"·"} SELF-MIXED {"·"} STEREO TO FOH</div></div>
+          <div className="p-bar"><div><span className="id">{"EPK·04"}</span> {"·"} STAGE PLOT + TECH</div><div>2 PERFORMERS {"·"} SELF-MIXED {"·"} IEMS {"·"} 2 INPUTS</div></div>
           <div className="p-body">
             <div className="p-stage">
               <div className="p-photo">
@@ -195,6 +195,8 @@ export default function PressPage() {
                 <p>{PRESS.stage.toHouse}</p>
                 <div className="lbl">WE NEED</div>
                 <p>{PRESS.stage.power}</p>
+                <div className="lbl">NOT NEEDED</div>
+                <p>{PRESS.stage.notNeeded}</p>
               </div>
             </div>
           </div>
