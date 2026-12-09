@@ -76,7 +76,9 @@ export default function PressPage() {
     .p-stage p { font-size: 12px; line-height: 1.7; color: var(--fg); margin-bottom: 18px; }
 
     .p-video { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .p-video { grid-auto-flow: dense; }
     .p-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); display: block; }
+    .p-video iframe.vertical { aspect-ratio: 9 / 16; max-width: 340px; }
 
     .p-foot { grid-column: span 12; padding: 32px 16px 16px; display: flex; justify-content: space-between;
       font-size: 10px; letter-spacing: 0.22em; color: var(--dim);
@@ -230,6 +232,7 @@ export default function PressPage() {
                 {PRESS.videos.map(v => (
                   <iframe
                     key={v.id}
+                    className={v.vertical ? 'vertical' : undefined}
                     src={`https://www.youtube-nocookie.com/embed/${v.id}`}
                     title={v.title}
                     loading="lazy"

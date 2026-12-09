@@ -135,6 +135,8 @@ export const PRESS = {
     setLength: '45 to 90 minutes.',
     changeover: '15 minutes. Racks are built and wired offstage before we go on.',
   },
-  // Add YouTube video IDs here (the part after v= in the URL) and they will show up on /press.
-  videos: [] as { id: string; title: string }[],
+  // Add YouTube video IDs here (the part after v= or /shorts/ in the URL) and they will show up on /press.
+  videos: [
+    { id: 'apqB0PZIWvM', title: 'Infinite Bits live', vertical: true },
+  ] as { id: string; title: string; vertical?: boolean }[],
 } as const;
