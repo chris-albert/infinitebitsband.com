@@ -30,9 +30,9 @@ export const BAND = {
   origin: 'SAN FRANCISCO, CA',
   lp: {
     title: 'PHASES',
-    subtitle: 'LP · 2025',
+    subtitle: 'LP · 2026',
     cover: '/images/phases-cover.jpg',
-    year: '2025',
+    year: '2026',
     runtime: '39:02',
     tracks: [
       { n: '01', title: 'Phase 1: Overture',       dur: '0:56', seed: 1.1, side: 'A' as const, soundcloudUrl: 'https://soundcloud.com/infinite-bits/phase-1-overture-1' },
@@ -49,10 +49,9 @@ export const BAND = {
     ] as Track[],
   },
   shows: {
-    upcoming: [
-      { date: 'DEC 04 2026', venue: 'BOOM BOOM ROOM', city: 'San Francisco, CA', tix: 'info', url: 'https://boomboomroom.com/' },
-    ] as Show[],
+    upcoming: [] as Show[],
     past: [
+      { date: 'DEC 04 2026', venue: 'BOOM BOOM ROOM',     city: 'San Francisco, CA' },
       { date: 'OCT 14 2026', venue: 'KILOWATT',           city: 'San Francisco, CA' },
       { date: 'AUG 12 2025', venue: 'BOOM BOOM ROOM',     city: 'San Francisco, CA' },
       { date: 'JUN 14 2025', venue: 'NORTH BEACH FEST',   city: 'San Francisco, CA' },
@@ -95,3 +94,49 @@ export const PALETTES: Record<string, string[]> = {
   amber:    ['#3a1a00', '#6a2f00', '#a85100', '#d97706', '#f59e0b', '#fcd34d', '#fff1c2'],
   mono:     ['#222', '#444', '#666', '#888', '#aaa', '#ccc', '#fff'],
 };
+
+export const PRESS = {
+  shortBio:
+    'Somewhere in-between space and time, two friends create a sound as one. Based in San Francisco, Infinite Bits, composed of Nick Magarian and Chris Albert, try to blend the many sounds of synthesizers and guitar in a live setting to make their own unique sound.',
+  longBio: [
+    'Somewhere in between space and time, two friends create a sound as one. Based in San Francisco, Infinite Bits is Nick Magarian and Chris Albert, a duo who blend the many sounds of synthesizers and guitar into something that belongs fully to neither.',
+    'Nick and Chris have played in bands together for more than twelve years, a partnership that became the foundation of the project. Infinite Bits began in 2022 as a way to strip the idea down to two people and a wall of sound. The band released its first EP in 2023 and followed it in 2026 with the LP Phases, an 11-track, 39-minute album.',
+    'That partnership shows on stage, where every part is played in the room. Every Infinite Bits set is 100% live, and the duo has become a regular on the Bay Area circuit, with 17 shows at venues and festivals including Bottom of the Hill, Hotel Utah, Kilowatt, The Dubliner, and North Beach Fest, most recently Boom Boom Room in San Francisco in December 2026.',
+  ],
+  forFansOf: ['Darkside', 'Weval', 'French 79', 'Kavinsky', 'Jimmy Whoo'],
+  recentShows: [
+    {
+      date: 'DEC 04 2026', venue: 'BOOM BOOM ROOM', city: 'San Francisco, CA',
+      blurb: 'With The Five Highs. Around 50 paid at the door and a full dance floor for most of the set.',
+    },
+    {
+      date: 'OCT 14 2026', venue: 'KILOWATT', city: 'San Francisco, CA',
+      blurb: 'Headlining release show for Phases, with The Five Highs and The Genie opening. Strong turnout and solid vinyl and T-shirt sales. Visual artist Shane Adams ran a light and laser show projected onto a mesh scrim in front of the band.',
+    },
+  ],
+  photos: [
+    { file: 'infinite-bits-live-1',   alt: 'Infinite Bits live at Kilowatt', w: 2048, h: 1542 },
+    { file: 'infinite-bits-live-2',   alt: 'Chris Albert live at Boom Boom Room', w: 1538, h: 2048 },
+    { file: 'infinite-bits-studio-2', alt: 'Infinite Bits in the studio', w: 4032, h: 3024 },
+  ],
+  stage: {
+    plotPdf: '/press/infinite-bits-stage-plot.pdf',
+    plotImg: '/press/infinite-bits-stage-plot.jpg',
+    gear: [
+      'Chris rack: ASM Hydrasynth, Eurorack, Fractal Axe-Fx III (guitar), vocal mic',
+      'MicroNord rack: Korg microKORG, Nord Stage',
+      'Moog / Jupiter-X rack: Moog Sub Phatty, Roland Jupiter-X',
+      'A&H / TR-8S rack: Allen & Heath Qu-16 mixer, Roland TR-8S, MacBook (MIDI only, no audio)',
+    ],
+    toHouse: 'One stereo XLR pair (Qu-16 Main L/R, balanced line level) to FOH. Everything is pre-mixed on stage. No phantom power needed.',
+    power: 'One 110–120V power drop, upstage centre, next to the A&H rack.',
+    notNeeded: 'No monitor wedges or monitor mixes (we run our own IEMs off the Qu-16). No house mics, DIs, or instrument inputs; we bring our own vocal mic.',
+    live: 'Every sound is played in the room. Nothing is sampled or backed. The MacBook carries no audio: it sequences the drums, sends program changes and some sequencing to the synths over MIDI, and runs our loopers and lighting.',
+    setLength: '45 to 90 minutes.',
+    changeover: '15 minutes. Racks are built and wired offstage before we go on.',
+  },
+  // Add YouTube video IDs here (the part after v= or /shorts/ in the URL) and they will show up on /press.
+  videos: [
+    { id: 'apqB0PZIWvM', title: 'Infinite Bits live', vertical: true },
+  ] as { id: string; title: string; vertical?: boolean }[],
+} as const;
