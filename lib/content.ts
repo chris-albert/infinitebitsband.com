@@ -117,8 +117,8 @@ export const PRESS = {
   photos: [
     { file: 'infinite-bits-studio-1', alt: 'Infinite Bits in the studio', w: 5712, h: 4284 },
     { file: 'infinite-bits-studio-2', alt: 'Infinite Bits in the studio, wide', w: 4032, h: 3024 },
-    { file: 'infinite-bits-live-1',   alt: 'Infinite Bits live on stage', w: 5712, h: 4284 },
-    { file: 'infinite-bits-live-2',   alt: 'Chris Albert live on guitar', w: 3024, h: 4032 },
+    { file: 'infinite-bits-live-1',   alt: 'Infinite Bits live at Boom Boom Room', w: 2048, h: 1542 },
+    { file: 'infinite-bits-live-2',   alt: 'Chris Albert live at Boom Boom Room', w: 1538, h: 2048 },
   ],
   stage: {
     plotPdf: '/press/infinite-bits-stage-plot.pdf',
