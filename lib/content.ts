@@ -49,10 +49,9 @@ export const BAND = {
     ] as Track[],
   },
   shows: {
-    upcoming: [
-      { date: 'DEC 04 2026', venue: 'BOOM BOOM ROOM', city: 'San Francisco, CA', tix: 'info', url: 'https://boomboomroom.com/' },
-    ] as Show[],
+    upcoming: [] as Show[],
     past: [
+      { date: 'DEC 04 2026', venue: 'BOOM BOOM ROOM',     city: 'San Francisco, CA' },
       { date: 'OCT 14 2026', venue: 'KILOWATT',           city: 'San Francisco, CA' },
       { date: 'AUG 12 2025', venue: 'BOOM BOOM ROOM',     city: 'San Francisco, CA' },
       { date: 'JUN 14 2025', venue: 'NORTH BEACH FEST',   city: 'San Francisco, CA' },
@@ -102,7 +101,7 @@ export const PRESS = {
   longBio: [
     'Somewhere in between space and time, two friends create a sound as one. Based in San Francisco, Infinite Bits is Nick Magarian and Chris Albert, a duo who blend the many sounds of synthesizers and guitar into something that belongs fully to neither.',
     'Nick and Chris have played in bands together for more than twelve years, a partnership that became the foundation of the project. Infinite Bits began in 2022 as a way to strip the idea down to two people and a wall of sound. The band released its first EP in 2023 and followed it in 2025 with the LP Phases, an 11-track, 39-minute album.',
-    'That partnership shows on stage, where every part is played in the room. Every Infinite Bits set is 100% live, and the duo has become a regular on the Bay Area circuit, with 16 shows at venues and festivals including Bottom of the Hill, Hotel Utah, Boom Boom Room, The Dubliner, and North Beach Fest, most recently Kilowatt in San Francisco in October 2026.',
+    'That partnership shows on stage, where every part is played in the room. Every Infinite Bits set is 100% live, and the duo has become a regular on the Bay Area circuit, with 17 shows at venues and festivals including Bottom of the Hill, Hotel Utah, Kilowatt, The Dubliner, and North Beach Fest, most recently Boom Boom Room in San Francisco in December 2026.',
   ],
   photos: [
     { file: 'infinite-bits-studio-1', alt: 'Infinite Bits in the studio', w: 5712, h: 4284 },
