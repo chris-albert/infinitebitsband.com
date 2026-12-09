@@ -121,6 +121,8 @@ export const PRESS = {
     toHouse: 'One stereo XLR pair (Qu-16 Main L/R, balanced line level) to FOH. Everything is pre-mixed on stage. No phantom power needed.',
     power: 'One 110–120V power drop, upstage centre, next to the A&H rack.',
     notNeeded: 'No monitor wedges or monitor mixes (we run our own IEMs off the Qu-16). No house mics, DIs, or instrument inputs; we bring our own vocal mic.',
+    setLength: '45 to 90 minutes.',
+    changeover: '15 minutes. Racks are built and wired offstage before we go on.',
   },
   // Add YouTube video IDs here (the part after v= in the URL) and they will show up on /press.
   videos: [] as { id: string; title: string }[],

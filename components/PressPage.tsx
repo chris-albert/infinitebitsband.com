@@ -197,6 +197,10 @@ export default function PressPage() {
                 <p>{PRESS.stage.power}</p>
                 <div className="lbl">NOT NEEDED</div>
                 <p>{PRESS.stage.notNeeded}</p>
+                <div className="lbl">SET LENGTH</div>
+                <p>{PRESS.stage.setLength}</p>
+                <div className="lbl">CHANGEOVER</div>
+                <p>{PRESS.stage.changeover}</p>
               </div>
             </div>
           </div>
