@@ -1,0 +1,187 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Infinite Bits · Stage Plot + Input List</title>
+<style>
+  @page { size: Letter landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1056px; height: 816px; background: #fff; overflow: hidden; }
+  body { font-family: Helvetica, Arial, sans-serif; color: #1a1d22; padding: 34px 44px 0; font-size: 11px; }
+  .hd { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1a1d22; padding-bottom: 10px; }
+  .hd h1 { font-size: 32px; letter-spacing: 0.01em; line-height: 1; }
+  .hd .sub { font-size: 10px; letter-spacing: 0.35em; color: #555; margin-top: 6px; }
+  .hd .who { text-align: right; color: #555; font-size: 12px; line-height: 1.6; }
+  .banner { background: #23272e; color: #fff; padding: 10px 18px; margin: 14px 0 16px; font-size: 12.5px; line-height: 1.7; border-radius: 3px; }
+  .banner b { color: #f58a3c; }
+  .cols { display: flex; gap: 28px; }
+
+  /* PLOT */
+  .plot { position: relative; width: 620px; height: 545px; background: #f3f4f6; border: 1px solid #d9dbe0;
+    background-image: linear-gradient(#e2e4e9 1px, transparent 1px), linear-gradient(90deg, #e2e4e9 1px, transparent 1px);
+    background-size: 40px 40px; }
+  .plot .edge { position: absolute; font-size: 9px; letter-spacing: 0.35em; color: #666; font-weight: bold; }
+  .plot .up { top: 10px; left: 0; right: 0; text-align: center; }
+  .plot .down { bottom: 10px; left: 0; right: 0; text-align: center; }
+  .plot .sr { left: 8px; top: 50%; transform: rotate(-90deg) translateX(-50%); transform-origin: left top; white-space: nowrap; }
+  .plot .sl { right: 8px; top: 50%; transform: rotate(90deg) translateX(50%); transform-origin: right top; white-space: nowrap; }
+  .plot .centre { position: absolute; left: 50%; top: 20px; bottom: 20px; border-left: 1px dashed #bbb; }
+  .foh { text-align: center; font-size: 10px; letter-spacing: 0.35em; font-weight: bold; margin-top: 8px; }
+
+  .rack { position: absolute; border: 2px solid #1a1d22; border-radius: 8px; background: #fff; padding: 6px; }
+  .rack .rn { font-size: 11px; font-weight: bold; text-align: center; margin-bottom: 4px; }
+  .unit { border: 1.5px solid #1a1d22; border-radius: 5px; background: #fff; padding: 6px 6px 6px; text-align: center; margin-top: 5px; }
+  .unit .dots { font-size: 7px; letter-spacing: 2px; color: #999; line-height: 1; margin-bottom: 4px; }
+  .unit .nm { font-size: 11px; font-weight: bold; }
+  .unit .sm { font-size: 8.5px; color: #666; margin-top: 2px; }
+  .ah { background: #23272e; border-color: #23272e; padding: 7px; }
+  .ah .unit { background: #2e333b; border-color: #4a515c; color: #fff; text-align: left; display: flex; align-items: center; gap: 10px; padding: 6px 10px; margin-top: 0; }
+  .ah .unit + .unit { margin-top: 5px; }
+  .ah .unit .dots { margin: 0; color: #8a929e; }
+  .ah .unit .sm { color: #aab2bd; }
+  .ah .bars { font-size: 9px; color: #8a929e; letter-spacing: 1px; }
+  .house { position: absolute; border: 2px solid #f58a3c; background: #fdebdc; border-radius: 4px; padding: 7px 10px; text-align: center; }
+  .house .t { color: #e2731f; font-weight: bold; font-size: 11px; }
+  .house .s { font-size: 9px; color: #444; margin-top: 2px; }
+  .person { position: absolute; width: 86px; height: 60px; border: 2px dashed #888; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; color: #555; background: rgba(255,255,255,0.6); }
+  .note { position: absolute; font-size: 8.5px; color: #777; font-style: italic; }
+  .leg { position: absolute; font-size: 8.5px; font-weight: bold; color: #e2731f; }
+  svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  /* SIDEBAR */
+  .side { flex: 1; }
+  .side h3 { font-size: 11.5px; letter-spacing: 0.02em; border-bottom: 1px solid #1a1d22; padding-bottom: 4px; margin: 16px 0 8px; }
+  .side h3:first-child { margin-top: 0; }
+  .side h3.org { color: #e2731f; border-color: #e2731f; }
+  .need { display: flex; gap: 8px; margin-bottom: 9px; }
+  .need .n { width: 18px; height: 18px; border-radius: 50%; background: #f58a3c; color: #fff; font-weight: bold; font-size: 10px; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; }
+  .need b { font-size: 12px; display: block; margin-bottom: 2px; }
+  .need p { color: #333; line-height: 1.45; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 9px; color: #666; letter-spacing: 0.05em; padding: 3px 6px; }
+  td { padding: 5px 6px; font-size: 11px; }
+  tr:nth-child(even) td { background: #f3f4f6; }
+  .fn { font-size: 9px; color: #777; margin-top: 5px; }
+  .racks div { line-height: 1.7; }
+  .racks span { color: #555; }
+  ul { padding-left: 14px; line-height: 1.45; }
+  li { margin-bottom: 4px; }
+  .key { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+  .key .sw { width: 26px; height: 16px; border-radius: 3px; border: 2px solid #1a1d22; }
+  .key .sw.o { border-color: #f58a3c; background: #fdebdc; }
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div>
+    <h1>INFINITE BITS</h1>
+    <div class="sub">STAGE PLOT + INPUT LIST</div>
+  </div>
+  <div class="who">Chris Albert &nbsp;·&nbsp; Nick Magarian<br>Self-contained electronic rig</div>
+</div>
+
+<div class="banner">
+  All four racks are ours. Everything sums into our A&amp;H Qu-16, and we monitor on our own IEMs.<br>
+  <b>FROM THE HOUSE WE ONLY NEED:&nbsp; 1 stereo XLR pair to FOH &nbsp;+&nbsp; 1 power drop, both at our rack upstage center.</b>
+</div>
+
+<div class="cols">
+  <div>
+    <div class="plot">
+      <div class="edge up">UPSTAGE</div>
+      <div class="edge down">DOWNSTAGE</div>
+      <div class="edge sr">STAGE RIGHT</div>
+      <div class="edge sl">STAGE LEFT</div>
+      <div class="centre"></div>
+
+      <svg class="wires" viewBox="0 0 620 545">
+        <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8a8f98"/></marker></defs>
+        <line x1="240" y1="195" x2="300" y2="150" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+        <line x1="325" y1="195" x2="320" y2="150" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+        <line x1="470" y1="365" x2="360" y2="150" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#a)"/>
+        <line x1="400" y1="52" x2="440" y2="52" stroke="#f58a3c" stroke-width="2"/>
+        <line x1="400" y1="66" x2="440" y2="66" stroke="#f58a3c" stroke-width="2"/>
+        <line x1="400" y1="122" x2="440" y2="122" stroke="#f58a3c" stroke-width="1.5" stroke-dasharray="4 3"/>
+      </svg>
+
+      <!-- A&H rack, upstage centre -->
+      <div class="rack ah" style="left:215px; top:30px; width:185px;">
+        <div class="unit"><span class="dots">○○○○○○</span><div><div class="nm">TR-8S</div></div></div>
+        <div class="unit"><span class="bars">▮▮▮▮▮</span><div><div class="nm">A&amp;H Qu-16</div><div class="sm">band mixer + IEMs</div></div></div>
+        <div class="unit"><span class="dots">▭</span><div><div class="nm">MacBook</div><div class="sm">into Qu-16</div></div></div>
+      </div>
+      <div class="leg" style="left:405px; top:42px;">L</div>
+      <div class="leg" style="left:405px; top:56px;">R</div>
+      <div class="leg" style="left:405px; top:110px;">AC</div>
+      <div class="house" style="left:445px; top:36px; width:150px;"><div class="t">STEREO XLR PAIR</div><div class="s">Qu-16 Main L / R to FOH</div></div>
+      <div class="house" style="left:445px; top:103px; width:150px;"><div class="t">POWER DROP</div><div class="s">110–120V AC</div></div>
+      <div class="note" style="left:492px; top:148px;">both at our rack</div>
+      <div class="note" style="left:140px; top:160px;">every rack → Qu-16</div>
+
+      <!-- Chris rack -->
+      <div class="rack" style="left:180px; top:195px; width:100px;">
+        <div class="rn">Chris Rack</div>
+        <div class="unit"><div class="dots">○○○○○</div><div class="nm">Hydrasynth</div></div>
+        <div class="unit"><div class="dots">○○○○○</div><div class="nm">Eurorack</div></div>
+        <div class="unit"><div class="dots">○○○○○</div><div class="nm">Axe-Fx III</div><div class="sm">guitar</div></div>
+        <div class="unit"><div class="dots">○</div><div class="nm">Vocal Mic</div><div class="sm">our mic → Qu-16</div></div>
+      </div>
+
+      <!-- MicroNord rack -->
+      <div class="rack" style="left:295px; top:195px; width:108px;">
+        <div class="rn">MicroNord Rack</div>
+        <div class="unit" style="padding:28px 6px;"><div class="dots">○○○○○</div><div class="nm">microKORG</div></div>
+        <div class="unit" style="padding:28px 6px;"><div class="dots">○○○○○</div><div class="nm">Nord Stage</div></div>
+      </div>
+
+      <!-- Moog / Jupiter-X rack -->
+      <div class="rack" style="left:400px; top:370px; width:205px;">
+        <div class="rn">Moog / Jupiter-X Rack</div>
+        <div style="display:flex; gap:6px;">
+          <div class="unit" style="flex:1; padding:14px 6px;"><div class="dots">○○○○○</div><div class="nm">Moog</div><div class="sm">Sub Phatty</div></div>
+          <div class="unit" style="flex:1; padding:14px 6px;"><div class="dots">○○○○○</div><div class="nm">Jupiter-X</div></div>
+        </div>
+      </div>
+
+      <div class="person" style="left:55px; top:300px;">Chris</div>
+      <div class="person" style="left:465px; top:250px;">Nick</div>
+    </div>
+    <div class="foh">AUDIENCE &nbsp;/&nbsp; FOH</div>
+  </div>
+
+  <div class="side">
+    <h3 class="org">WHAT WE NEED FROM THE HOUSE</h3>
+    <div class="need"><div class="n">1</div><div><b>Stereo XLR pair to FOH</b><p>Two XLR lines at our rack, upstage center, patched to FOH. We plug in our Qu-16 Main L/R outputs.</p></div></div>
+    <div class="need"><div class="n">2</div><div><b>Power drop at our rack</b><p>110–120V AC, upstage center, next to the A&amp;H rack.</p></div></div>
+
+    <h3>INPUT LIST</h3>
+    <table>
+      <tr><th>CH</th><th>SOURCE</th><th>CONNECTION</th></tr>
+      <tr><td>1</td><td>Qu-16 Main L</td><td>XLR, balanced line</td></tr>
+      <tr><td>2</td><td>Qu-16 Main R</td><td>XLR, balanced line</td></tr>
+    </table>
+    <div class="fn">Line level, so no phantom power needed.</div>
+
+    <h3>OUR RACKS</h3>
+    <div class="racks">
+      <div><b>Chris Rack</b> <span>— Hydrasynth, Eurorack, Axe-Fx III, vocal mic</span></div>
+      <div><b>MicroNord Rack</b> <span>— microKORG, Nord Stage</span></div>
+      <div><b>Moog / Jupiter-X Rack</b> <span>— Moog Sub Phatty, Jupiter-X</span></div>
+      <div><b>A&amp;H / TR-8S Rack</b> <span>— Qu-16 mixer, TR-8S, MacBook</span></div>
+    </div>
+
+    <h3>NOT NEEDED</h3>
+    <ul>
+      <li>No monitor wedges or monitor mixes — we run our own IEMs off the Qu-16.</li>
+      <li>No house mics, DIs, or instrument inputs — we bring our own vocal mic and everything is pre-mixed on our end.</li>
+    </ul>
+
+    <h3>KEY</h3>
+    <div class="key"><div class="sw o"></div>Provided by house</div>
+    <div class="key"><div class="sw"></div>Our gear</div>
+  </div>
+</div>
+
+</body>
+</html>

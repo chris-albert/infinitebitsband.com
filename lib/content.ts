@@ -113,14 +113,14 @@ export const PRESS = {
     plotPdf: '/press/infinite-bits-stage-plot.pdf',
     plotImg: '/press/infinite-bits-stage-plot.jpg',
     gear: [
-      'Chris rack: ASM Hydrasynth, Eurorack, Fractal Axe-Fx III (guitar)',
+      'Chris rack: ASM Hydrasynth, Eurorack, Fractal Axe-Fx III (guitar), vocal mic',
       'MicroNord rack: Korg microKORG, Nord Stage',
       'Moog / Jupiter-X rack: Moog Sub Phatty, Roland Jupiter-X',
-      'A&H / TR-8S rack: Allen & Heath Qu-16 mixer, Roland TR-8S',
+      'A&H / TR-8S rack: Allen & Heath Qu-16 mixer, Roland TR-8S, MacBook',
     ],
     toHouse: 'One stereo XLR pair (Qu-16 Main L/R, balanced line level) to FOH. Everything is pre-mixed on stage. No phantom power needed.',
     power: 'One 110–120V power drop, upstage centre, next to the A&H rack.',
-    notNeeded: 'No monitor wedges or monitor mixes (we run our own IEMs off the Qu-16). No mics, DIs, or instrument inputs.',
+    notNeeded: 'No monitor wedges or monitor mixes (we run our own IEMs off the Qu-16). No house mics, DIs, or instrument inputs; we bring our own vocal mic.',
   },
   // Add YouTube video IDs here (the part after v= in the URL) and they will show up on /press.
   videos: [] as { id: string; title: string }[],
