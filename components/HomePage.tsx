@@ -241,6 +241,8 @@ export default function HomePage() {
     .c-foot { grid-column: span 12; padding: 32px 16px 16px; display: flex; justify-content: space-between;
       font-size: 10px; letter-spacing: 0.22em; color: var(--dim);
     }
+    .c-foot .press { color: ${accent}; text-decoration: none; }
+    .c-foot .press:hover { text-decoration: underline; }
 
     /* ---- TABLET (768-1199px) ---- */
     @media (max-width: 1199px) {
@@ -555,6 +557,7 @@ export default function HomePage() {
         <div className="c-foot">
           <div>{"© INFINITE BITS · 2025"}</div>
           <div>{"SAN FRANCISCO · CA"}</div>
+          <div><a className="press" href="/press/">{"PRESS KIT →"}</a></div>
           <div>{"NO COOKIES · NO TRACKING · NO LATENCY"}</div>
         </div>
 

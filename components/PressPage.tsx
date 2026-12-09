@@ -28,6 +28,9 @@ export default function PressPage() {
     .p-head .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; letter-spacing: 0.15em; }
     .p-head .meta div { padding: 10px; min-width: 0; overflow-wrap: anywhere; background: rgba(255,255,255,0.02); border: 1px solid var(--line); }
     .p-head .meta .k { color: var(--dim); font-size: 9px; letter-spacing: 0.3em; display: block; margin-bottom: 3px; }
+    .p-head .dl { display: flex; flex-wrap: wrap; gap: 8px; }
+    .p-head .dl a { font-size: 11px; letter-spacing: 0.2em; padding: 12px 16px; border: 1px solid ${accent}; color: ${accent}; text-decoration: none; transition: all 200ms; }
+    .p-head .dl a:hover { background: ${accent}; color: var(--bg); }
 
     .p-bio .lbl { font-size: 9px; letter-spacing: 0.3em; color: ${accent}; margin-bottom: 10px; }
     .p-bio p { font-size: 13px; line-height: 1.75; margin-bottom: 14px; max-width: 760px; }
@@ -122,6 +125,10 @@ export default function PressPage() {
               <div><span className="k">INSTAGRAM</span><a href={BAND.socials[0].url} target="_blank" rel="noreferrer">{BAND.socials[0].handle}</a></div>
               <div><span className="k">MEMBERS</span>Nick Magarian {"·"} Chris Albert</div>
               <div><span className="k">EST</span>2022</div>
+            </div>
+            <div className="dl">
+              <a href="/press/infinite-bits-one-sheet.pdf" download>ONE-SHEET PDF {"↓"}</a>
+              <a href={PRESS.stage.plotPdf} download>STAGE PLOT PDF {"↓"}</a>
             </div>
           </div>
         </div>
