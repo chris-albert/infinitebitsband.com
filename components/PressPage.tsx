@@ -32,6 +32,8 @@ export default function PressPage() {
     .p-bio .lbl { font-size: 9px; letter-spacing: 0.3em; color: ${accent}; margin-bottom: 10px; }
     .p-bio p { font-size: 13px; line-height: 1.75; margin-bottom: 14px; max-width: 760px; }
     .p-bio .block + .block { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .p-bio .ffo { display: flex; flex-wrap: wrap; gap: 8px; }
+    .p-bio .ffo span { font-size: 11px; letter-spacing: 0.15em; padding: 8px 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
 
     .p-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
     .p-photo { border: 1px solid var(--line); background: #000; display: flex; flex-direction: column; }
@@ -124,6 +126,10 @@ export default function PressPage() {
             <div className="block">
               <div className="lbl">LONG BIO</div>
               {PRESS.longBio.map((para, i) => <p key={i}>{para}</p>)}
+            </div>
+            <div className="block">
+              <div className="lbl">FOR FANS OF</div>
+              <div className="ffo">{PRESS.forFansOf.map(a => <span key={a}>{a}</span>)}</div>
             </div>
           </div>
         </div>

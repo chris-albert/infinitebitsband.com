@@ -103,6 +103,7 @@ export const PRESS = {
     'Nick and Chris have played in bands together for more than twelve years, a partnership that became the foundation of the project. Infinite Bits began in 2022 as a way to strip the idea down to two people and a wall of sound. The band released its first EP in 2023 and followed it in 2025 with the LP Phases, an 11-track, 39-minute album.',
     'That partnership shows on stage, where every part is played in the room. Every Infinite Bits set is 100% live, and the duo has become a regular on the Bay Area circuit, with 17 shows at venues and festivals including Bottom of the Hill, Hotel Utah, Kilowatt, The Dubliner, and North Beach Fest, most recently Boom Boom Room in San Francisco in December 2026.',
   ],
+  forFansOf: ['Darkside', 'Weval', 'French 79', 'Kavinsky', 'Jimmy Whoo'],
   photos: [
     { file: 'infinite-bits-studio-1', alt: 'Infinite Bits in the studio', w: 5712, h: 4284 },
     { file: 'infinite-bits-studio-2', alt: 'Infinite Bits in the studio, wide', w: 4032, h: 3024 },
