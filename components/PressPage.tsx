@@ -55,6 +55,12 @@ export default function PressPage() {
     .p-link:hover { background: rgba(255,255,255,0.04); color: ${accent}; }
     .p-link .u { color: var(--dim); font-size: 9px; letter-spacing: 0.05em; margin-top: 4px; word-break: break-all; }
 
+    .p-recent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .p-recent-show { padding: 14px 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
+    .p-recent-show .d { font-size: 10px; letter-spacing: 0.15em; color: ${accent}; margin-bottom: 8px; }
+    .p-recent-show .d .v { color: var(--fg); }
+    .p-recent-show p { font-size: 12px; line-height: 1.7; }
+    .p-body > .lbl { font-size: 9px; letter-spacing: 0.3em; color: ${accent}; margin-bottom: 10px; }
     .p-shows { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 14px; padding: 7px 0; font-size: 11px;
       color: var(--dim); border-bottom: 1px solid var(--line);
     }
@@ -81,7 +87,7 @@ export default function PressPage() {
       .p-body { padding: 14px; }
       .p-bar { padding: 6px 8px; font-size: 7px; letter-spacing: 0.15em; }
       .p-head .h { font-size: 20px; }
-      .p-grid, .p-video, .p-stage { grid-template-columns: 1fr; }
+      .p-grid, .p-video, .p-stage, .p-recent { grid-template-columns: 1fr; }
       .p-art, .p-links { grid-template-columns: 1fr; }
       .p-shows { grid-template-columns: 90px 1fr; }
       .p-shows .c { display: none; }
@@ -247,6 +253,15 @@ export default function PressPage() {
         <div className="p-panel">
           <div className="p-bar"><div><span className="id">{"EPK·07"}</span> {"·"} LIVE HISTORY</div><div>{BAND.shows.past.length} SHOWS {"·"} 100% LIVE</div></div>
           <div className="p-body">
+            <div className="p-recent">
+              {PRESS.recentShows.map(s => (
+                <div className="p-recent-show" key={s.date}>
+                  <div className="d">{s.date} {"·"} <span className="v">{s.venue}</span> {"·"} {s.city}</div>
+                  <p>{s.blurb}</p>
+                </div>
+              ))}
+            </div>
+            <div className="lbl">ALL SHOWS</div>
             {BAND.shows.past.map(s => (
               <div className="p-shows" key={s.date + s.venue}>
                 <div>{s.date}</div>

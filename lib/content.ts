@@ -104,6 +104,16 @@ export const PRESS = {
     'That partnership shows on stage, where every part is played in the room. Every Infinite Bits set is 100% live, and the duo has become a regular on the Bay Area circuit, with 17 shows at venues and festivals including Bottom of the Hill, Hotel Utah, Kilowatt, The Dubliner, and North Beach Fest, most recently Boom Boom Room in San Francisco in December 2026.',
   ],
   forFansOf: ['Darkside', 'Weval', 'French 79', 'Kavinsky', 'Jimmy Whoo'],
+  recentShows: [
+    {
+      date: 'DEC 04 2026', venue: 'BOOM BOOM ROOM', city: 'San Francisco, CA',
+      blurb: 'With The Five Highs. Around 50 paid at the door and a full dance floor for most of the set.',
+    },
+    {
+      date: 'OCT 14 2026', venue: 'KILOWATT', city: 'San Francisco, CA',
+      blurb: 'Headlining release show for Phases, with The Five Highs and The Genie opening. Strong turnout and solid vinyl and T-shirt sales. Visual artist Shane Adams ran a light and laser show projected onto a mesh scrim in front of the band.',
+    },
+  ],
   photos: [
     { file: 'infinite-bits-studio-1', alt: 'Infinite Bits in the studio', w: 5712, h: 4284 },
     { file: 'infinite-bits-studio-2', alt: 'Infinite Bits in the studio, wide', w: 4032, h: 3024 },
