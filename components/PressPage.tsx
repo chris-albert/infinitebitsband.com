@@ -59,6 +59,13 @@ export default function PressPage() {
     .p-shows:last-child { border-bottom: 0; }
     .p-shows .v { color: var(--fg); }
 
+    .p-stage { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; align-items: start; }
+    .p-stage .lbl { font-size: 9px; letter-spacing: 0.3em; color: ${accent}; margin-bottom: 10px; }
+    .p-stage ul { list-style: none; margin-bottom: 18px; }
+    .p-stage li { font-size: 12px; line-height: 1.7; padding-left: 14px; position: relative; }
+    .p-stage li::before { content: '▸'; position: absolute; left: 0; color: var(--dim); }
+    .p-stage p { font-size: 12px; line-height: 1.7; color: var(--fg); margin-bottom: 18px; }
+
     .p-video { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .p-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); display: block; }
 
@@ -72,7 +79,7 @@ export default function PressPage() {
       .p-body { padding: 14px; }
       .p-bar { padding: 6px 8px; font-size: 7px; letter-spacing: 0.15em; }
       .p-head .h { font-size: 20px; }
-      .p-grid, .p-video { grid-template-columns: 1fr; }
+      .p-grid, .p-video, .p-stage { grid-template-columns: 1fr; }
       .p-art, .p-links { grid-template-columns: 1fr; }
       .p-shows { grid-template-columns: 90px 1fr; }
       .p-shows .c { display: none; }
@@ -170,9 +177,32 @@ export default function PressPage() {
           </div>
         </div>
 
+        <div className="p-panel">
+          <div className="p-bar"><div><span className="id">{"EPK·04"}</span> {"·"} STAGE PLOT + TECH</div><div>2 PERFORMERS {"·"} SELF-MIXED {"·"} STEREO TO FOH</div></div>
+          <div className="p-body">
+            <div className="p-stage">
+              <div className="p-photo">
+                <a href={PRESS.stage.plotPdf} download>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={PRESS.stage.plotImg} alt="Infinite Bits stage plot" loading="lazy" />
+                </a>
+                <div className="cap"><span>STAGE PLOT</span><a href={PRESS.stage.plotPdf} download>PDF {"↓"}</a></div>
+              </div>
+              <div>
+                <div className="lbl">WE BRING</div>
+                <ul>{PRESS.stage.gear.map(g => <li key={g}>{g}</li>)}</ul>
+                <div className="lbl">TO THE HOUSE</div>
+                <p>{PRESS.stage.toHouse}</p>
+                <div className="lbl">WE NEED</div>
+                <p>{PRESS.stage.power}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {PRESS.videos.length > 0 && (
           <div className="p-panel">
-            <div className="p-bar"><div><span className="id">{"EPK·04"}</span> {"·"} LIVE VIDEO</div><div>{PRESS.videos.length} CLIPS</div></div>
+            <div className="p-bar"><div><span className="id">{"EPK·05"}</span> {"·"} LIVE VIDEO</div><div>{PRESS.videos.length} CLIPS</div></div>
             <div className="p-body">
               <div className="p-video">
                 {PRESS.videos.map(v => (
@@ -191,7 +221,7 @@ export default function PressPage() {
         )}
 
         <div className="p-panel">
-          <div className="p-bar"><div><span className="id">{"EPK·05"}</span> {"·"} LISTEN</div><div>{BAND.lp.title} {"·"} {BAND.lp.tracks.length} TRACKS {"·"} {BAND.lp.runtime}</div></div>
+          <div className="p-bar"><div><span className="id">{"EPK·06"}</span> {"·"} LISTEN</div><div>{BAND.lp.title} {"·"} {BAND.lp.tracks.length} TRACKS {"·"} {BAND.lp.runtime}</div></div>
           <div className="p-links">
             {streaming.map(s => (
               <a className="p-link" href={s.url} target="_blank" rel="noreferrer" key={s.name}>
@@ -203,7 +233,7 @@ export default function PressPage() {
         </div>
 
         <div className="p-panel">
-          <div className="p-bar"><div><span className="id">{"EPK·06"}</span> {"·"} LIVE HISTORY</div><div>{BAND.shows.past.length} SHOWS {"·"} 100% LIVE</div></div>
+          <div className="p-bar"><div><span className="id">{"EPK·07"}</span> {"·"} LIVE HISTORY</div><div>{BAND.shows.past.length} SHOWS {"·"} 100% LIVE</div></div>
           <div className="p-body">
             {BAND.shows.past.map(s => (
               <div className="p-shows" key={s.date + s.venue}>

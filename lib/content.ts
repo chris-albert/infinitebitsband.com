@@ -109,6 +109,21 @@ export const PRESS = {
     { file: 'infinite-bits-live-1',   alt: 'Infinite Bits live on stage', w: 5712, h: 4284 },
     { file: 'infinite-bits-live-2',   alt: 'Chris Albert live on guitar', w: 3024, h: 4032 },
   ],
+  stage: {
+    plotPdf: '/press/infinite-bits-stage-plot.pdf',
+    plotImg: '/press/infinite-bits-stage-plot.jpg',
+    gear: [
+      'Roland Jupiter-X',
+      'Moog Sub Phatty',
+      'Nord Stage',
+      'ASM Hydrasynth',
+      'Korg microKORG',
+      'Fractal Axe-Fx III (guitar, no amp)',
+      'Allen & Heath QU-16 (own mixer)',
+    ],
+    toHouse: 'Stereo pair (L/R) on XLR from our QU-16 to FOH. Everything is submixed on stage.',
+    power: 'One 110–120V outlet near centre stage.',
+  },
   // Add YouTube video IDs here (the part after v= in the URL) and they will show up on /press.
   videos: [] as { id: string; title: string }[],
 } as const;
