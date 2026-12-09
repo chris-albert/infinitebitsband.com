@@ -37,6 +37,7 @@ export default function PressPage() {
 
     .p-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
     .p-photo { border: 1px solid var(--line); background: #000; display: flex; flex-direction: column; }
+    .p-grid .p-photo.tall { grid-row: span 2; }
     .p-photo img { width: 100%; height: auto; display: block; }
     .p-photo .cap { display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 10px 12px; font-size: 10px; letter-spacing: 0.12em; color: var(--dim); border-top: 1px solid var(--line);
@@ -88,6 +89,7 @@ export default function PressPage() {
       .p-bar { padding: 6px 8px; font-size: 7px; letter-spacing: 0.15em; }
       .p-head .h { font-size: 20px; }
       .p-grid, .p-video, .p-stage, .p-recent { grid-template-columns: 1fr; }
+      .p-grid .p-photo.tall { grid-row: auto; }
       .p-art, .p-links { grid-template-columns: 1fr; }
       .p-shows { grid-template-columns: 90px 1fr; }
       .p-shows .c { display: none; }
@@ -145,7 +147,7 @@ export default function PressPage() {
           <div className="p-body">
             <div className="p-grid">
               {PRESS.photos.map(p => (
-                <div className="p-photo" key={p.file}>
+                <div className={`p-photo${p.h > p.w ? ' tall' : ''}`} key={p.file}>
                   <a href={`/press/${p.file}.jpg`} download>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/press/${p.file}-web.jpg`} alt={p.alt} loading="lazy" />
