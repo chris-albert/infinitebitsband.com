@@ -30,9 +30,9 @@ export const BAND = {
   origin: 'SAN FRANCISCO, CA',
   lp: {
     title: 'PHASES',
-    subtitle: 'LP · 2025',
+    subtitle: 'LP · 2026',
     cover: '/images/phases-cover.jpg',
-    year: '2025',
+    year: '2026',
     runtime: '39:02',
     tracks: [
       { n: '01', title: 'Phase 1: Overture',       dur: '0:56', seed: 1.1, side: 'A' as const, soundcloudUrl: 'https://soundcloud.com/infinite-bits/phase-1-overture-1' },
@@ -100,7 +100,7 @@ export const PRESS = {
     'Somewhere in-between space and time, two friends create a sound as one. Based in San Francisco, Infinite Bits, composed of Nick Magarian and Chris Albert, try to blend the many sounds of synthesizers and guitar in a live setting to make their own unique sound.',
   longBio: [
     'Somewhere in between space and time, two friends create a sound as one. Based in San Francisco, Infinite Bits is Nick Magarian and Chris Albert, a duo who blend the many sounds of synthesizers and guitar into something that belongs fully to neither.',
-    'Nick and Chris have played in bands together for more than twelve years, a partnership that became the foundation of the project. Infinite Bits began in 2022 as a way to strip the idea down to two people and a wall of sound. The band released its first EP in 2023 and followed it in 2025 with the LP Phases, an 11-track, 39-minute album.',
+    'Nick and Chris have played in bands together for more than twelve years, a partnership that became the foundation of the project. Infinite Bits began in 2022 as a way to strip the idea down to two people and a wall of sound. The band released its first EP in 2023 and followed it in 2026 with the LP Phases, an 11-track, 39-minute album.',
     'That partnership shows on stage, where every part is played in the room. Every Infinite Bits set is 100% live, and the duo has become a regular on the Bay Area circuit, with 17 shows at venues and festivals including Bottom of the Hill, Hotel Utah, Kilowatt, The Dubliner, and North Beach Fest, most recently Boom Boom Room in San Francisco in December 2026.',
   ],
   forFansOf: ['Darkside', 'Weval', 'French 79', 'Kavinsky', 'Jimmy Whoo'],
